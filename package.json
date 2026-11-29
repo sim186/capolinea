@@ -8,7 +8,7 @@
 		"#lib/*": "./src/lib/*"
 	},
 	"scripts": {
-		"data": "node scripts/build-data.mjs",
+		"data": "node --max-old-space-size=8192 scripts/build-data.mjs",
 		"news": "node scripts/fetch-news.mjs",
 		"dev": "vite dev",
 		"build": "vite build",

@@ -11,5 +11,17 @@
 		"lineColors": { "L1": "#E0A100", "L2": "#0099D8", "L6": "#1B3F94" },
 		"lineTextColors": { "L1": "#1a1a1a" },
 		"news": "anm"
+	},
+	{
+		"id": "roma",
+		"name": "Roma",
+		"operator": "ATAC",
+		"operatorFull": "Atac · Roma Servizi per la Mobilità",
+		"website": "https://romamobilita.it",
+		"gtfs": "https://romamobilita.it/sites/default/files/rome_static_gtfs.zip",
+		"center": [12.4964, 41.9028],
+		"zoom": 11.5,
+		"lineColors": { "MEA": "#F09237", "MEB": "#0060A9", "MEB1": "#0060A9", "MEC": "#66A83D" },
+		"lineTextColors": { "MEA": "#1a1a1a", "MEB": "#ffffff", "MEB1": "#ffffff", "MEC": "#1a1a1a" }
 	}
 ]
