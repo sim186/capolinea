@@ -6,14 +6,29 @@
 	import { loadFeeds, type FeedCfg } from '$lib/data';
 
 	let feeds = $state<FeedCfg[] | null>(null);
-	loadFeeds().then((f) => {
-		// una sola città: vai dritto
-		if (f.length === 1) goto(`${base}/${f[0].id}`, { replaceState: true });
-		else feeds = f;
-	});
+	let error = $state(false);
+	const load = () => {
+		error = false;
+		feeds = null;
+		loadFeeds()
+			.then((f) => {
+				// una sola città: vai dritto
+				if (f.length === 1) goto(`${base}/${f[0].id}`, { replaceState: true });
+				else feeds = f;
+			})
+			.catch(() => (error = true));
+	};
+	load();
 </script>
 
-{#if feeds}
+{#if error}
+	<div class="page stack">
+		<div class="logo"><Brand size={44} /></div>
+		<h1 class="display">Capolinea</h1>
+		<p class="body">Non riesco a caricare l'elenco delle città. Controlla la connessione.</p>
+		<button class="retry" onclick={load}>Riprova</button>
+	</div>
+{:else if feeds}
 	<div class="page stack">
 		<div class="logo"><Brand size={44} /></div>
 		<h1 class="display">Capolinea</h1>
@@ -40,6 +55,10 @@
 		</div>
 		<SiteFooter />
 	</div>
+{:else}
+	<div class="page stack">
+		<p class="muted body">Caricamento…</p>
+	</div>
 {/if}
 
 <style>
@@ -51,5 +70,16 @@
 		display: flex;
 		flex-direction: column;
 		gap: 8px;
+	}
+	.retry {
+		align-self: flex-start;
+		padding: 10px 24px;
+		border: none;
+		border-radius: 999px;
+		background: var(--primary);
+		color: var(--on-primary);
+		font: inherit;
+		font-weight: 700;
+		cursor: pointer;
 	}
 </style>
