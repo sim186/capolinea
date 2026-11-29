@@ -1,0 +1,23 @@
+{
+	"_comment": "Tariffe urbane ATAC (Roma, ambito A). ATAC su atac.roma.it è dietro protezione anti-bot: questi valori vanno verificati a mano sul sito/app ATAC e aggiornati quando cambiano. Campo 'verified' = ultima verifica umana (AAAA-MM-GG) o null.",
+	"verified": null,
+	"scopes": [
+		{
+			"id": "Roma urbano",
+			"name": "Roma urbano",
+			"items": [
+				{ "name": "BIT — biglietto ordinario, 100 minuti", "company": 1.5, "integrated": 1.5 },
+				{ "name": "Biglietto 24 ore", "company": 7, "integrated": 7 },
+				{ "name": "Biglietto 48 ore", "company": 12.5, "integrated": 12.5 },
+				{ "name": "Biglietto 72 ore", "company": 18, "integrated": 18 },
+				{ "name": "CIS — carta integrata settimanale, 7 giorni", "company": 24, "integrated": 24 },
+				{ "name": "Abbonamento mensile personale", "company": 35, "integrated": null },
+				{ "name": "Abbonamento mensile integrato", "company": 53, "integrated": 53 },
+				{ "name": "Abbonamento annuale personale", "company": 240, "integrated": null }
+			]
+		}
+	],
+	"fines": [
+		{ "scope": "Roma urbano", "within5": 55, "within60": 105, "full": 210 }
+	]
+}

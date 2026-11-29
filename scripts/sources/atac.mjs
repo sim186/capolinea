@@ -4,6 +4,8 @@
 // titolo=10, descrizione=11) e mette i numeri di linea nel campo url (5).
 // Sono formati interni non documentati: possono cambiare senza preavviso.
 import sanitizeHtml from 'sanitize-html';
+import { readFileSync } from 'node:fs';
+import faresStatic from './atac-fares.json' with { type: 'json' };
 
 const URL_FEED = 'https://romamobilita.it/sites/default/files/rome_rtgtfs_service_alerts_feed.pb';
 const URL_SOURCE = 'https://romamobilita.it/it/tecnologie/open-data';
@@ -150,5 +152,23 @@ export async function fetchAtac({ routeNames = [] } = {}) {
 		level: s.lvl
 	}));
 
-	return { news, status: { services, elevators: [] }, fares: null, parking: [], lines: {} };
+	return {
+		news,
+		status: { services, elevators: [] },
+		fares: {
+			scopes: faresStatic.scopes,
+			fines: faresStatic.fines,
+			info: [
+				{
+					title: 'Nota di verifica',
+					html: faresStatic.verified
+						? `<p>Tariffe urbane curate dal progetto Capolinea, verificate manualmente il ${faresStatic.verified} sul sito/app ATAC.</p>`
+						: `<p><strong>Tariffe non ancora verificate manualmente</strong>: i valori sono quelli noti ma il sito ATAC blocca la lettura automatica. Verifica sul sito o sull'app ufficiale ATAC prima di fare affidamento sui numeri.</p>`
+				}
+			],
+			source: 'https://www.atac.roma.it/titoli-di-viaggio'
+		},
+		parking: [],
+		lines: {}
+	};
 }

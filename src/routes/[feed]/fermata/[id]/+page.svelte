@@ -70,7 +70,7 @@
 		<section>
 			<h2 class="label">Prossime partenze (orario programmato)</h2>
 			{#if expired}
-				<p class="body muted">Il feed ANM è scaduto: gli orari non sono disponibili.</p>
+				<p class="body muted">Il feed è scaduto: gli orari non sono disponibili.</p>
 			{:else if !deps.length}
 				<p class="body muted">Nessuna partenza programmata per oggi.</p>
 			{:else}

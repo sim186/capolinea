@@ -71,7 +71,7 @@
 
 	{#if expired}
 		<div class="card warn" role="status">
-			<strong>Orari scaduti.</strong> Il feed ANM usato copre fino al {new Date((meta?.validTo ?? 0) * 864e5).toLocaleDateString('it-IT', { timeZone: 'UTC' })}. Le partenze potrebbero non essere mostrate.
+			<strong>Orari scaduti.</strong> Il feed usato copre fino al {new Date((meta?.validTo ?? 0) * 864e5).toLocaleDateString('it-IT', { timeZone: 'UTC' })}. Le partenze potrebbero non essere mostrate.
 		</div>
 	{/if}
 
@@ -158,7 +158,7 @@
 				</section>
 			{/if}
 			<section class="card about">
-				<h2 class="title-m">Il trasporto pubblico di Napoli, senza fatica.</h2>
+				<h2 class="title-m">Il trasporto pubblico{cfg ? ` di ${cfg.name}` : ''}, senza fatica.</h2>
 				<p class="body muted">
 					Cerca una linea o una fermata, guarda le prossime partenze, pianifica un percorso.
 					Progetto open source indipendente: non è un sito ufficiale{cfg ? ` di ${cfg.operator}` : ''}.
