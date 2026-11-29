@@ -30,6 +30,14 @@
 				</li>
 			{/each}
 		</ul>
+		<div class="why">
+			<p class="body">Orari ufficiali del trasporto pubblico, presentati come dovrebbero essere:
+				linee, fermate e partenze chiare al primo sguardo, con avvisi e scioperi presi
+				direttamente dalla sorgente dell'azienda.</p>
+			<p class="body muted">Senza app da installare, senza account, senza pubblicità, senza tracciamento.
+				Codice open source. Gli orari sono quelli programmati del feed GTFS pubblico:
+				niente ritardi in tempo reale.</p>
+		</div>
 		<SiteFooter />
 	</div>
 {/if}
@@ -37,5 +45,11 @@
 <style>
 	.page {
 		padding-bottom: 24px;
+	}
+	.why {
+		margin-top: 8px;
+		display: flex;
+		flex-direction: column;
+		gap: 8px;
 	}
 </style>
