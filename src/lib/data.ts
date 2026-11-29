@@ -148,10 +148,10 @@ export const euro = (n: number | null) =>
 
 // ---------- fetch con cache ----------
 const cache = new Map<string, Promise<unknown>>();
-function fetchJson<T>(url: string): Promise<T> {
+function fetchJson<T>(url: string, init?: RequestInit): Promise<T> {
 	let p = cache.get(url) as Promise<T> | undefined;
 	if (!p) {
-		p = fetch(url).then((r) => {
+		p = fetch(url, init).then((r) => {
 			if (!r.ok) throw new Error(`${url}: ${r.status}`);
 			return r.json() as Promise<T>;
 		});
@@ -161,7 +161,8 @@ function fetchJson<T>(url: string): Promise<T> {
 	return p;
 }
 const load = <T>(path: string) => fetchJson<T>(`${base}/data/${currentFeed}/${path}.json`);
-export const loadFeeds = () => fetchJson<FeedCfg[]>(`${base}/data/feeds.json`);
+// no-cache: il file cambia a ogni deploy (nuove città), non deve restare in cache per max-age=600
+export const loadFeeds = () => fetchJson<FeedCfg[]>(`${base}/data/feeds.json`, { cache: 'no-cache' });
 export const loadRoutes = () => load<RouteIdx[]>('routes');
 export const loadStops = () => load<StopIdx[]>('stops');
 export const loadMeta = () => load<Meta>('meta');
