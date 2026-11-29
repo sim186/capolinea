@@ -1,26 +1,27 @@
-# City expansion
+# City coverage
 
-Feed checks: November 29, 2026. Capolinea now configures Torino as a non-commercial pilot with GTT urban service only.
+Capolinea enables five cities in [`feeds/feeds.json`](../feeds/feeds.json). Firenze and Bologna have lines, stops, maps, and scheduled departures. They do not have alerts, fares, or parking data.
 
-## Recommendation
+## Milano (not yet published)
 
-Pilot Torino first if Capolinea stays non-commercial. Prioritize Milano if commercial use is a goal. Bologna and Firenze are good follow-ups.
+Milano stays disabled until the publisher releases a new schedule. Run `npm run data -- milano` to test the feed without adding the city to the picker. Check that the schedule covers future dates, then remove `"enabled": false` to publish it.
 
-Capolinea configures Napoli, Roma, and Torino in [`feeds/feeds.json`](../feeds/feeds.json). Keep the first release for each new city to lines, stops, maps, and scheduled departures. Alerts, fares, and parking need separate sources.
+- [Comune di Milano and AMAT](https://dati.comune.milano.it/dataset/ds929-orari-del-trasporto-pubblico-locale-nel-comune-di-milano-in-formato-gtfs) publish ATM schedules for Milano and the urban area under CC BY. This feed does not cover regional rail.
+- The November 29, 2026 build produced 170 lines and 4,915 stops. The five metro lines omit GTFS `direction_id`. The importer selects return trips by matching the terminal names in reverse order.
+- The importer reads CSV files as streams so it can handle Milano's 308 MB `stop_times.txt` with the default Node heap.
+- The tested Milano feed covers service through November 30, 2026. The importer logs the last service date and warns if the feed has no dates after today. The app marks expired schedules.
 
-## Torino: urban pilot
+## Firenze
 
-- [GTT's official timetable ZIP](https://www.gtt.to.it/open_data/gtt_gtfs.zip) includes metro, tram, urban and suburban buses, and tourist routes. The pilot filters the feed to the urban agency. The tested snapshot yielded 139 routes and 3,707 stops.
-- The importer now applies weekly service rules and adds or removes exception dates. See the [GTFS schedule reference](https://gtfs.org/documentation/schedule/reference/#calendartxt) and [`scripts/gtfs-calendar.mjs`](../scripts/gtfs-calendar.mjs).
-- [GTT's terms](https://www.gtt.to.it/gtt_gtfs_license.html) permit non-commercial use only. The site must credit “Data source: GTT S.p.A. – Gruppo Torinese Trasporti” and link to [GTT](https://www.gtt.to.it). GTT requires prior written authorization for commercial use, including advertising-based apps.
+- [Regione Toscana](https://dati.toscana.it/dataset/rt-oraritb) publishes the GEST tram feed under CC BY. The November 29, 2026 build produced two lines and 61 stops.
+- Capolinea does not include Firenze buses. The separate Autolinee Toscane feed covers the whole region and needs a city filter before use.
 
-## Milano: strongest choice if license flexibility matters
+## Bologna
 
-- [Comune di Milano's dataset](https://dati.comune.milano.it/dataset/ds929-orari-del-trasporto-pubblico-locale-nel-comune-di-milano-in-formato-gtfs) lists a Creative Commons Attribution license. AMAT generates it from ATM's scheduled service for Milano and the urban area. The tested [ZIP](https://dati.comune.milano.it/gtfs.zip) contains 170 routes: 5 metro, 17 tram, and 148 routes classified as bus. It does not provide full regional rail coverage.
-- The archive was about 24 MiB compressed. `stop_times.txt` alone was 308 MB uncompressed. The existing Node 22 importer ran out of memory at its default heap limit. Reduce peak memory during import, then test the full GitHub Pages build before adding Milano to the city list.
-- The tested snapshot listed November 30, 2026, as the end date for both surface and metro service. Check that the feed covers future dates before every deployment.
+- [TPER](https://solweb.tper.it/web/tools/open-data/open-data.aspx) publishes the Bologna metropolitan bus network under [CC BY 3.0 Italy](https://creativecommons.org/licenses/by/3.0/it/).
+- The importer reads the portal to find the latest version of `gommagtfsbo`. The November 29, 2026 build produced 237 lines and 6,332 stops.
 
-## Follow-ups
+## Torino
 
-- **Bologna:** [TPER's data portal](https://solweb.tper.it/web/tools/open-data/open-data.aspx) publishes its Bologna bus network under CC BY 3.0 Italy. The portal lists versioned downloads, so resolve the current version instead of pinning the ZIP URL. The old importer found no active service IDs on November 29 or 30, 2026. Weekly service rules and exceptions yielded 3,114 and 8,525 scheduled trips, respectively, on those dates.
-- **Firenze:** [Regione Toscana's timetable dataset](https://dati.toscana.it/dataset/rt-oraritb) lists a Creative Commons Attribution license. It publishes a separate GEST tram feed and a broader Autolinee Toscane bus feed. Start with trams, or filter the bus feed to the Firenze area before combining them.
+- [GTT's timetable feed](https://www.gtt.to.it/open_data/gtt_gtfs.zip) includes metro, tram, urban and suburban buses, and tourist routes. Capolinea imports the urban agency only.
+- [GTT's terms](https://www.gtt.to.it/gtt_gtfs_license.html) permit non-commercial use only. The site must credit “Data source: GTT S.p.A. – Gruppo Torinese Trasporti” and link to [GTT](https://www.gtt.to.it). Commercial use requires prior written authorization.

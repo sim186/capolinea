@@ -72,6 +72,7 @@ export interface FeedCfg {
 	news?: string;
 	faresUrl?: string;
 	attribution?: string;
+	attributionUrl?: string;
 	dataLicense?: string;
 }
 let currentFeed = '';

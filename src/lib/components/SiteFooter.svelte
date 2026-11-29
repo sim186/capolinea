@@ -1,7 +1,7 @@
 <script lang="ts">
 	import Icon from './Icon.svelte';
 
-	let { attribution, website, dataLicense }: { attribution?: string; website?: string; dataLicense?: string } = $props();
+	let { attribution, attributionUrl, dataLicense }: { attribution?: string; attributionUrl?: string; dataLicense?: string } = $props();
 
 	const REPO = 'https://github.com/sim186/capolinea';
 </script>
@@ -13,9 +13,9 @@
 	</a>
 	<span class="sep" aria-hidden="true">·</span>
 	<a href="{REPO}/issues/new" target="_blank" rel="noopener noreferrer">Segnala un problema</a>
-	{#if attribution && website}
+	{#if attribution && attributionUrl}
 		<div class="credits">
-			<a href={website}>{attribution}</a>
+			<a href={attributionUrl}>{attribution}</a>
 			{#if dataLicense}<a href={dataLicense}>Licenza dei dati</a>{/if}
 		</div>
 	{/if}

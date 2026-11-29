@@ -1,8 +1,7 @@
 # Capolinea
 
 Sito minimale (mobile first, Material Design 3, sapore "mappa della metro") per capire
-linee, fermate e partenze del trasporto pubblico di Napoli (ANM), Roma (ATAC)
-e Torino (rete urbana GTT).
+linee, fermate e partenze del trasporto pubblico di Napoli, Roma, Torino, Firenze e Bologna.
 
 > Progetto indipendente e open source. **Non è un sito ufficiale degli operatori.**
 > Gli orari sono quelli *programmati* dei feed GTFS pubblici. Non includono ritardi,
@@ -33,6 +32,7 @@ Il sito è una SPA SvelteKit statica che legge quei file. Una GitHub Action
 npm install
 npm run data && npm run news
 npm run dev
+npm test                               # test dell'importatore GTFS
 npm run build                          # output in build/
 BASE_PATH=/capolinea npm run build     # hosting in sottocartella
 ```
@@ -51,6 +51,8 @@ BASE_PATH=/capolinea npm run build     # hosting in sottocartella
 - **Torino**: metro M1, tram e bus della rete urbana GTT. Per avvisi e biglietti consulta GTT.
   [Data source: GTT S.p.A. – Gruppo Torinese Trasporti](https://www.gtt.to.it).
   La [licenza dei dati GTT](https://www.gtt.to.it/gtt_gtfs_license.html) consente solo l'uso non commerciale, salvo autorizzazione scritta.
+- **Firenze**: tramvia GEST (T1 e T2), senza bus. Fonte: [Regione Toscana](https://dati.toscana.it/dataset/rt-oraritb), CC BY.
+- **Bologna**: rete bus metropolitana. Fonte: [TPER](https://solweb.tper.it/web/tools/open-data/open-data.aspx), CC BY 3.0 Italia.
 - **Avvisi ANM**: il sito ANM è una piattaforma Salesforce; `scripts/sources/anm.mjs` legge gli stessi
   endpoint pubblici (accesso guest, sola lettura) che il sito usa nel browser. Sono interni e non
   documentati: possono cambiare o rompersi. Se falliscono, il sito resta in piedi senza avvisi.

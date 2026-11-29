@@ -73,7 +73,7 @@
 		{/key}
 	{/if}
 	<div class="footer-clear">
-		<SiteFooter attribution={cfg?.attribution} website={cfg?.website} dataLicense={cfg?.dataLicense} />
+		<SiteFooter attribution={cfg?.attribution} attributionUrl={cfg?.attributionUrl ?? cfg?.website} dataLicense={cfg?.dataLicense} />
 	</div>
 </main>
 

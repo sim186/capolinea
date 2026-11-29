@@ -40,5 +40,53 @@
 		"lineTextColors": {},
 		"attribution": "Data source: GTT S.p.A. – Gruppo Torinese Trasporti",
 		"dataLicense": "https://www.gtt.to.it/gtt_gtfs_license.html"
+	},
+	{
+		"id": "milano",
+		"enabled": false,
+		"name": "Milano",
+		"operator": "ATM",
+		"operatorFull": "ATM · Metro, tram e bus",
+		"website": "https://www.atm.it",
+		"gtfs": "https://dati.comune.milano.it/gtfs.zip",
+		"center": [9.1900, 45.4642],
+		"zoom": 12,
+		"routeNames": { "M1": "M1", "M2": "M2", "M3": "M3", "M4": "M4", "M5": "M5" },
+		"lineColors": { "M1": "#C8102E", "M2": "#007E48", "M3": "#F7C52B", "M4": "#1757A6", "M5": "#A24D93" },
+		"lineTextColors": { "M3": "#1a1a1a" },
+		"attribution": "Dati: Comune di Milano · AMAT / ATM",
+		"attributionUrl": "https://dati.comune.milano.it/dataset/ds929-orari-del-trasporto-pubblico-locale-nel-comune-di-milano-in-formato-gtfs",
+		"dataLicense": "https://opendefinition.org/licenses/cc-by/"
+	},
+	{
+		"id": "firenze",
+		"name": "Firenze",
+		"operator": "GEST",
+		"operatorFull": "GEST · Solo tramvia",
+		"website": "https://www.gestramvia.it",
+		"gtfs": "https://dati.toscana.it/dataset/8bb8f8fe-fe7d-41d0-90dc-49f2456180d1/resource/1f62d551-65f4-49f8-9a99-e19b02077be3/download/gest.gtfs",
+		"center": [11.2558, 43.7696],
+		"zoom": 12.5,
+		"lineColors": { "T1.3": "#007D6B", "T2": "#007D6B" },
+		"lineTextColors": {},
+		"attribution": "Dati: Regione Toscana · GEST S.p.A.",
+		"attributionUrl": "https://dati.toscana.it/dataset/rt-oraritb",
+		"dataLicense": "https://opendefinition.org/licenses/cc-by/"
+	},
+	{
+		"id": "bologna",
+		"name": "Bologna",
+		"operator": "TPER",
+		"operatorFull": "TPER · Rete bus metropolitana",
+		"website": "https://www.tper.it",
+		"gtfs": "https://solweb.tper.it/web/tools/open-data/open-data.aspx",
+		"gtfsSource": "tper-bologna",
+		"center": [11.3426, 44.4949],
+		"zoom": 12,
+		"lineColors": {},
+		"lineTextColors": {},
+		"attribution": "Dati: TPER S.p.A. · Rete bus Bologna",
+		"attributionUrl": "https://solweb.tper.it/web/tools/open-data/open-data.aspx",
+		"dataLicense": "https://creativecommons.org/licenses/by/3.0/it/"
 	}
 ]

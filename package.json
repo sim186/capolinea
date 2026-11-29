@@ -8,7 +8,8 @@
 		"#lib/*": "./src/lib/*"
 	},
 	"scripts": {
-		"data": "node --max-old-space-size=8192 scripts/build-data.mjs",
+		"data": "node scripts/build-data.mjs",
+		"test": "node --test scripts/*.test.mjs scripts/sources/*.test.mjs",
 		"news": "node scripts/fetch-news.mjs",
 		"dev": "vite dev",
 		"build": "vite build",
@@ -23,12 +24,13 @@
 		"@sveltejs/kit": "^3.2.0",
 		"@sveltejs/vite-plugin-svelte": "^7.3.1",
 		"@types/node": "^26.6.6",
-		"fflate": "^0.8.3",
+		"csv-parse": "^7.0.3",
 		"sanitize-html": "^2.18.2",
 		"svelte": "^5.57.3",
 		"svelte-check": "^4.7.8",
 		"typescript": "^6.0.3",
-		"vite": "^8.3.8"
+		"vite": "^8.3.8",
+		"yauzl": "^3.4.0"
 	},
 	"dependencies": {
 		"@fontsource-variable/overpass": "^5.3.0",
