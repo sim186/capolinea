@@ -1,5 +1,6 @@
 <script lang="ts">
 	import Icon from './Icon.svelte';
+	import { analyticsConfigured, analyticsConsent, setAnalyticsConsent } from '$lib/analytics';
 
 	let { attribution, attributionUrl, dataLicense }: { attribution?: string; attributionUrl?: string; dataLicense?: string } = $props();
 
@@ -18,6 +19,17 @@
 			<a href={attributionUrl}>{attribution}</a>
 			{#if dataLicense}<a href={dataLicense}>Licenza dei dati</a>{/if}
 		</div>
+	{/if}
+	{#if analyticsConfigured}
+		<details class="analytics">
+			<summary>Privacy e statistiche</summary>
+			<p>Le statistiche sono facoltative e disattivate all’inizio. Se le attivi, PostHog (UE) riceve la fonte della visita, la città scelta e lo stato delle partenze visualizzate. Un codice casuale collega gli eventi della stessa visita. Non inviamo ricerche, fermate, percorsi o posizione GPS.</p>
+			<p>Il browser salva solo la tua scelta per le statistiche. Puoi disattivarle qui in qualsiasi momento. <a href="https://posthog.com/privacy">Privacy di PostHog</a>.</p>
+			<button type="button" aria-pressed={$analyticsConsent} onclick={() => setAnalyticsConsent(!$analyticsConsent)}>
+				Consenti statistiche facoltative
+			</button>
+			<span role="status">{$analyticsConsent ? 'Attive' : 'Disattivate'}</span>
+		</details>
 	{/if}
 </footer>
 
@@ -52,6 +64,42 @@
 	.site-footer a:hover,
 	.site-footer a:focus-visible {
 		color: var(--primary);
+	}
+	.analytics {
+		flex: 0 1 480px;
+		text-align: center;
+	}
+	.analytics summary {
+		width: fit-content;
+		margin-inline: auto;
+		padding: 4px 8px;
+		cursor: pointer;
+	}
+	.analytics[open] {
+		padding: 8px 12px;
+		border: 1px solid var(--outline-variant);
+		border-radius: 12px;
+		background: var(--surface-container-low);
+	}
+	.analytics p {
+		margin-block: 6px;
+		text-align: left;
+	}
+	.analytics a { text-decoration: underline; }
+	.analytics button {
+		min-height: 44px;
+		margin: 2px 4px;
+		padding-inline: 12px;
+		border: 1px solid var(--outline-variant);
+		border-radius: 999px;
+		background: var(--surface);
+		color: var(--on-surface);
+		font: inherit;
+		cursor: pointer;
+	}
+	.analytics button[aria-pressed='true'] {
+		background: var(--primary);
+		color: var(--on-primary);
 	}
 	.sep {
 		opacity: 0.6;

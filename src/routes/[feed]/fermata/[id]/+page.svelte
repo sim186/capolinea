@@ -1,6 +1,7 @@
 <script lang="ts">
 	import { page } from '$app/state';
 	import { onMount } from 'svelte';
+	import { track } from '$lib/analytics';
 	import Icon from '$lib/components/Icon.svelte';
 	import LineBadge from '$lib/components/LineBadge.svelte';
 	import {
@@ -18,12 +19,21 @@
 
 	$effect(() => {
 		const id = page.params.id!;
+		const city = page.params.feed!;
+		let current = true;
 		stop = null;
 		error = '';
 		onlyLine = null;
 		Promise.all([loadStop(id), loadServices(), loadStops(), loadMeta()])
-			.then(([s, sv, st, m]) => ([stop, services, all, meta] = [s, sv, st, m]))
-			.catch(() => (error = 'Fermata non trovata.'));
+			.then(([s, sv, st, m]) => {
+				if (!current) return;
+				[stop, services, all, meta] = [s, sv, st, m];
+				const time = romeNow();
+				const status = time.day > m.validTo ? 'expired' : nextDepartures(s, sv, time, 1).length ? 'available' : 'empty';
+				track({ name: 'departure_board_opened', city, status });
+			})
+			.catch(() => { if (current) error = 'Fermata non trovata.'; });
+		return () => { current = false; };
 	});
 	onMount(() => {
 		const t = setInterval(() => (now = romeNow()), 20_000);

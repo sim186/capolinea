@@ -37,6 +37,16 @@ npm run build                          # output in build/
 BASE_PATH=/capolinea npm run build     # hosting in sottocartella
 ```
 
+## Statistiche facoltative
+
+Imposta `VITE_POSTHOG_PROJECT_TOKEN` e `VITE_POSTHOG_HOST` nelle variabili di GitHub Actions. Per lo sviluppo locale, copiale da `.env.example` a `.env.local`. Senza queste variabili il sito non carica PostHog. Anche con PostHog configurato, il sito invia eventi solo dopo il consenso dal riquadro «Privacy e statistiche».
+
+I tre eventi sono `capolinea_opened`, `city_selected` e `departure_board_opened`. Le fonti riconosciute in `utm_source` sono `reddit_bologna`, `reddit_firenze`, `reddit`, `facebook`, `telegram`, `sim1` e `github`. Le visite da localhost hanno la fonte `internal_test` e vanno escluse dai grafici di produzione.
+
+## Dominio personalizzato
+
+Per usare `capolinea.sim1.org`, aggiungi un record DNS `CNAME` da `capolinea` a `sim186.github.io.`. Imposta `capolinea.sim1.org` in **Settings → Pages → Custom domain** e attiva **Enforce HTTPS** quando il certificato è pronto. Il workflow usa il percorso base indicato da GitHub Pages.
+
 ## Aggiungere una città / azienda
 
 1. Aggiungi un oggetto a `feeds/feeds.json` (id, nome, URL GTFS, centro mappa, colori delle linee).

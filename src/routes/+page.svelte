@@ -1,5 +1,6 @@
 <script lang="ts">
 	import { goto } from '$app/navigation';
+	import { track } from '$lib/analytics';
 	import { base } from '$lib/paths';
 	import Brand from '$lib/components/Brand.svelte';
 	import CityMark from '$lib/components/CityMark.svelte';
@@ -38,7 +39,7 @@
 		<ul class="list cities" aria-label="Città">
 			{#each feeds as f (f.id)}
 				<li>
-					<a href="{base}/{f.id}">
+					<a href="{base}/{f.id}" onclick={() => track({ name: 'city_selected', city: f.id })}>
 						<CityMark city={f.id} />
 						<div class="grow">
 							<div class="title-m">{f.name}</div>
@@ -52,7 +53,7 @@
 		<div class="why">
 			<p class="body">Orari ufficiali del trasporto pubblico, presentati come dovrebbero essere:
 				linee, fermate e partenze chiare al primo sguardo. Dove disponibili, trovi anche gli avvisi dell'azienda.</p>
-			<p class="body muted">Senza app da installare, senza account, senza pubblicità, senza tracciamento.
+			<p class="body muted">Senza app da installare, senza account e senza pubblicità.
 				Codice open source. Gli orari sono quelli programmati del feed GTFS pubblico:
 				niente ritardi in tempo reale.</p>
 		</div>
