@@ -3,10 +3,11 @@
 // Se la sorgente fallisce, i file precedenti restano intatti (exit code 1).
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { fetchAnm } from './sources/anm.mjs';
+import { fetchAtac } from './sources/atac.mjs';
 
 const DATA = new URL('../static/data/', import.meta.url).pathname;
 const feeds = JSON.parse(readFileSync(new URL('../feeds/feeds.json', import.meta.url), 'utf8'));
-const SOURCES = { anm: fetchAnm };
+const SOURCES = { anm: fetchAnm, atac: fetchAtac };
 const only = process.argv[2];
 let failed = 0;
 

@@ -22,6 +22,7 @@
 		"center": [12.4964, 41.9028],
 		"zoom": 11.5,
 		"lineColors": { "MEA": "#F09237", "MEB": "#0060A9", "MEB1": "#0060A9", "MEC": "#66A83D" },
-		"lineTextColors": { "MEA": "#1a1a1a", "MEB": "#ffffff", "MEB1": "#ffffff", "MEC": "#1a1a1a" }
+		"lineTextColors": { "MEA": "#1a1a1a", "MEB": "#ffffff", "MEB1": "#ffffff", "MEC": "#1a1a1a" },
+		"news": "atac"
 	}
 ]
