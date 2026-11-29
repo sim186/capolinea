@@ -50,15 +50,14 @@
 
 <header class="bar">
 	<a class="brand" href="{base}/" aria-label="Capolinea, tutte le città">
-		{#if cfg}
-			<CityMark city={cfg.id} compact />
-		{:else}
-			<Brand size={36} />
-		{/if}
+		<Brand />
 		<span>Capolinea</span>
 	</a>
 	{#if cfg}
-		<a class="tag" href="{base}/" title="Cambia città">{cfg.name} · {cfg.operator}</a>
+		<a class="tag" href="{base}/" title="Cambia città">
+			<span>{cfg.name} · {cfg.operator}</span>
+			<CityMark city={cfg.id} compact />
+		</a>
 	{/if}
 </header>
 
@@ -114,6 +113,11 @@
 		text-transform: uppercase;
 	}
 	.tag {
+		display: flex;
+		align-items: center;
+		gap: 6px;
+		min-height: 44px;
+		text-align: right;
 		font-size: 0.75rem;
 		font-weight: 700;
 		letter-spacing: 0.08em;
