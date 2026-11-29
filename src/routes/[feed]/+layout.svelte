@@ -68,7 +68,9 @@
 			{@render children()}
 		{/key}
 	{/if}
-	<SiteFooter />
+	<div class="footer-clear">
+		<SiteFooter />
+	</div>
 </main>
 
 {#if cfg}
@@ -116,6 +118,9 @@
 	.link {
 		color: var(--primary);
 		font-weight: 700;
+	}
+	.footer-clear {
+		padding-bottom: calc(var(--nav-h) + 24px);
 	}
 	.nav {
 		position: fixed;
