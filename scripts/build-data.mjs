@@ -1,8 +1,9 @@
-// Converte il GTFS ufficiale ANM in JSON statici per il sito.
+// Converte i feed GTFS degli operatori in JSON statici per il sito.
 // Uso: node scripts/build-data.mjs [feed-id] [percorso/al/gtfs.zip | cartella-estratta]
 // Senza argomenti costruisce tutti i feed in feeds/feeds.json scaricando il GTFS.
 import { mkdirSync, readFileSync, writeFileSync, rmSync, existsSync, statSync } from 'node:fs';
 import { unzipSync, strFromU8 } from 'fflate';
+import { buildCalendar } from './gtfs-calendar.mjs';
 
 const DATA = new URL('../static/data/', import.meta.url).pathname;
 const feeds = JSON.parse(readFileSync(new URL('../feeds/feeds.json', import.meta.url), 'utf8'));
@@ -13,7 +14,14 @@ async function loadFiles(src, url) {
 	if (src && existsSync(src) && statSync(src).isDirectory()) {
 		return (name) => (existsSync(`${src}/${name}`) ? readFileSync(`${src}/${name}`, 'utf8') : null);
 	}
-	const buf = src ? readFileSync(src) : Buffer.from(await (await fetch(url)).arrayBuffer());
+	let buf;
+	if (src) {
+		buf = readFileSync(src);
+	} else {
+		const response = await fetch(url);
+		if (!response.ok) throw new Error(`GTFS ${url}: HTTP ${response.status}`);
+		buf = new Uint8Array(await response.arrayBuffer());
+	}
 	const files = unzipSync(new Uint8Array(buf));
 	return (name) => (files[name] ? strFromU8(files[name]) : null);
 }
@@ -34,12 +42,11 @@ function parseCsv(text) {
 		else if (c !== '\r') field += c;
 	}
 	if (field || row.length) { row.push(field); rows.push(row); }
-	const head = rows.shift().map((h) => h.replace(/^﻿/, ''));
+	const head = rows.shift()?.map((h) => h.replace(/^﻿/, '')) ?? [];
 	return rows.filter((r) => r.length === head.length).map((r) => Object.fromEntries(head.map((h, i) => [h, r[i]])));
 }
 
 const secs = (t) => { const [h, m, s] = t.split(':').map(Number); return h * 3600 + m * 60 + s; };
-const dayNum = (ymd) => Math.floor(Date.UTC(+ymd.slice(0, 4), +ymd.slice(4, 6) - 1, +ymd.slice(6, 8)) / 864e5);
 const r5 = (n) => Math.round(n * 1e5) / 1e5;
 
 const MODE = { 0: 'tram', 1: 'metro', 3: 'bus', 7: 'funicolare', 11: 'filobus' };
@@ -68,45 +75,29 @@ function simplify(pts, eps) {
 async function build(feed, srcOverride) {
 	OUT = `${DATA}${feed.id}/`;
 	const read = await loadFiles(srcOverride, feed.gtfs);
-	const routesRaw = parseCsv(read('routes.txt'));
+	const routesRaw = parseCsv(read('routes.txt')).filter((r) => !feed.agencyIds || feed.agencyIds.includes(r.agency_id));
+	const routeIds = new Set(routesRaw.map((r) => r.route_id));
 	const stopsRaw = parseCsv(read('stops.txt'));
-	const tripsRaw = parseCsv(read('trips.txt'));
-	const calRaw = parseCsv(read('calendar_dates.txt'));
-	const shapesRaw = parseCsv(read('shapes.txt'));
-	const stRaw = parseCsv(read('stop_times.txt'));
+	const tripsRaw = parseCsv(read('trips.txt')).filter((t) => routeIds.has(t.route_id));
+	const tripIds = new Set(tripsRaw.map((t) => t.trip_id));
+	const shapeIds = new Set(tripsRaw.map((t) => t.shape_id));
 	const agencies = Object.fromEntries(parseCsv(read('agency.txt')).map((a) => [a.agency_id, a.agency_name]));
-	console.log(`GTFS: ${routesRaw.length} routes, ${stopsRaw.length} stops, ${tripsRaw.length} trips, ${stRaw.length} stop_times`);
-
-	rmSync(OUT, { recursive: true, force: true });
-	mkdirSync(`${OUT}route`, { recursive: true });
-	mkdirSync(`${OUT}stop`, { recursive: true });
 
 	// servizi: date -> intervalli di numeri-giorno (run-length)
 	const svcIds = [...new Set(tripsRaw.map((t) => t.service_id))];
 	const svcIdx = new Map(svcIds.map((s, i) => [s, i]));
-	const svcDays = svcIds.map(() => []);
-	for (const c of calRaw) {
-		if (c.exception_type === '1' && svcIdx.has(c.service_id)) svcDays[svcIdx.get(c.service_id)].push(dayNum(c.date));
-	}
-	const services = svcDays.map((days) => {
-		days.sort((a, b) => a - b);
-		const runs = [];
-		for (const d of days) {
-			const last = runs[runs.length - 1];
-			if (last && d === last[1] + 1) last[1] = d;
-			else if (!last || d > last[1]) runs.push([d, d]);
-		}
-		return runs.flat();
-	});
-	const allDays = svcDays.flat();
-	const validFrom = Math.min(...allDays), validTo = Math.max(...allDays);
+	const { services, validFrom, validTo } = buildCalendar(
+		svcIds, parseCsv(read('calendar.txt')), parseCsv(read('calendar_dates.txt'))
+	);
+	if (!Number.isFinite(validTo)) throw new Error(`GTFS ${feed.id}: nessuna data di servizio per le linee selezionate`);
 
 	// fermate
 	const stops = new Map(stopsRaw.map((s) => [s.stop_id, { id: s.stop_id, n: s.stop_name, la: r5(+s.stop_lat), lo: r5(+s.stop_lon), r: new Set() }]));
 
 	// stop_times per trip
 	const byTrip = new Map();
-	for (const st of stRaw) {
+	for (const st of parseCsv(read('stop_times.txt'))) {
+		if (!tripIds.has(st.trip_id)) continue;
 		let a = byTrip.get(st.trip_id);
 		if (!a) byTrip.set(st.trip_id, (a = []));
 		a.push([+st.stop_sequence, st.stop_id, secs(st.departure_time || st.arrival_time), secs(st.arrival_time || st.departure_time)]);
@@ -115,7 +106,8 @@ async function build(feed, srcOverride) {
 
 	// shapes
 	const shapes = new Map();
-	for (const p of shapesRaw) {
+	for (const p of parseCsv(read('shapes.txt'))) {
+		if (!shapeIds.has(p.shape_id)) continue;
 		let a = shapes.get(p.shape_id);
 		if (!a) shapes.set(p.shape_id, (a = []));
 		a.push([+p.shape_pt_sequence, +p.shape_pt_lon, +p.shape_pt_lat]);
@@ -160,6 +152,11 @@ async function build(feed, srcOverride) {
 			e.t.push([dep, svc]);
 		}
 	}
+
+	if (!patternsByRoute.size) throw new Error(`GTFS ${feed.id}: nessuna corsa con fermate`);
+	rmSync(OUT, { recursive: true, force: true });
+	mkdirSync(`${OUT}route`, { recursive: true });
+	mkdirSync(`${OUT}stop`, { recursive: true });
 
 	// scrivi route
 	const routeIndex = [];
@@ -211,12 +208,12 @@ async function build(feed, srcOverride) {
 	writeFileSync(`${OUT}stops.json`, JSON.stringify(stopIndex));
 	writeFileSync(`${OUT}services.json`, JSON.stringify(services));
 	writeFileSync(`${OUT}meta.json`, JSON.stringify({ built: new Date().toISOString(), validFrom, validTo, source: feed.gtfs }));
-	console.log(`OK: ${routeIndex.length} linee, ${stopIndex.length} fermate, validità giorni ${validFrom}..${validTo}`);
+	console.log(`${feed.id}: ${routeIndex.length} linee, ${stopIndex.length} fermate, validità giorni ${validFrom}..${validTo}`);
 
 }
 
 const [only, src] = process.argv.slice(2);
 for (const f of feeds) if (!only || only === f.id) await build(f, src);
 // configurazione pubblica per il sito
-const pub = feeds.map(({ gtfs, ...rest }) => rest);
+const pub = feeds.map(({ gtfs, agencyIds, ...rest }) => rest);
 writeFileSync(`${DATA}feeds.json`, JSON.stringify(pub));

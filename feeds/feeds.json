@@ -24,5 +24,21 @@
 		"lineColors": { "MEA": "#F09237", "MEB": "#0060A9", "MEB1": "#0060A9", "MEC": "#66A83D" },
 		"lineTextColors": { "MEA": "#1a1a1a", "MEB": "#ffffff", "MEB1": "#ffffff", "MEC": "#1a1a1a" },
 		"news": "atac"
+	},
+	{
+		"id": "torino",
+		"name": "Torino",
+		"operator": "GTT",
+		"operatorFull": "GTT · Rete urbana",
+		"website": "https://www.gtt.to.it",
+		"gtfs": "https://www.gtt.to.it/open_data/gtt_gtfs.zip",
+		"faresUrl": "https://www.gtt.to.it/cms/biglietti-abbonamenti/biglietti/biglietti-carnet",
+		"agencyIds": ["U"],
+		"center": [7.6869, 45.0703],
+		"zoom": 12.5,
+		"lineColors": { "M1": "#BF1717" },
+		"lineTextColors": {},
+		"attribution": "Data source: GTT S.p.A. – Gruppo Torinese Trasporti",
+		"dataLicense": "https://www.gtt.to.it/gtt_gtfs_license.html"
 	}
 ]

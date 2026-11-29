@@ -69,13 +69,13 @@
 		{/key}
 	{/if}
 	<div class="footer-clear">
-		<SiteFooter />
+		<SiteFooter attribution={cfg?.attribution} website={cfg?.website} dataLicense={cfg?.dataLicense} />
 	</div>
 </main>
 
 {#if cfg}
 	<nav class="nav" aria-label="Sezioni">
-		{#each items as it (it.href)}
+		{#each items.filter((it) => cfg.news || it.href !== '/info') as it (it.href)}
 			<a href="{base}/{cfg.id}{it.href === '/info' ? '/avvisi' : it.href}" class:on={active(it.href)} aria-current={active(it.href) ? 'page' : undefined}>
 				<span class="pill"><Icon name={it.icon} />{#if it.href === '/info' && alertDot}<span class="dot" aria-label="Nuovi avvisi"></span>{/if}</span>
 				<span class="lbl">{it.label}</span>

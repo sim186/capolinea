@@ -2,6 +2,8 @@
 	import { goto } from '$app/navigation';
 	import { base } from '$lib/paths';
 	import Brand from '$lib/components/Brand.svelte';
+	import CityMark from '$lib/components/CityMark.svelte';
+	import Icon from '$lib/components/Icon.svelte';
 	import SiteFooter from '$lib/components/SiteFooter.svelte';
 	import { loadFeeds, type FeedCfg } from '$lib/data';
 
@@ -33,22 +35,23 @@
 		<div class="logo"><Brand size={44} /></div>
 		<h1 class="display">Capolinea</h1>
 		<p class="body muted">Il trasporto pubblico italiano, senza fatica. Scegli la città.</p>
-		<ul class="list">
+		<ul class="list cities" aria-label="Città">
 			{#each feeds as f (f.id)}
 				<li>
 					<a href="{base}/{f.id}">
+						<CityMark city={f.id} />
 						<div class="grow">
 							<div class="title-m">{f.name}</div>
 							<div class="muted body">{f.operatorFull}</div>
 						</div>
+						<Icon name="chevron" size={18} />
 					</a>
 				</li>
 			{/each}
 		</ul>
 		<div class="why">
 			<p class="body">Orari ufficiali del trasporto pubblico, presentati come dovrebbero essere:
-				linee, fermate e partenze chiare al primo sguardo, con avvisi e scioperi presi
-				direttamente dalla sorgente dell'azienda.</p>
+				linee, fermate e partenze chiare al primo sguardo. Dove disponibili, trovi anche gli avvisi dell'azienda.</p>
 			<p class="body muted">Senza app da installare, senza account, senza pubblicità, senza tracciamento.
 				Codice open source. Gli orari sono quelli programmati del feed GTFS pubblico:
 				niente ritardi in tempo reale.</p>
@@ -64,6 +67,17 @@
 <style>
 	.page {
 		padding-bottom: 24px;
+	}
+	.cities {
+		border-top: 1px solid var(--outline-variant);
+		border-bottom: 1px solid var(--outline-variant);
+	}
+	.cities a {
+		min-height: 72px;
+		padding-inline: 8px 12px;
+	}
+	.cities a:hover {
+		background: var(--surface-container-low);
 	}
 	.why {
 		margin-top: 8px;

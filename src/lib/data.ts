@@ -70,6 +70,9 @@ export interface FeedCfg {
 	lineColors: Record<string, string>;
 	lineTextColors: Record<string, string>;
 	news?: string;
+	faresUrl?: string;
+	attribution?: string;
+	dataLicense?: string;
 }
 let currentFeed = '';
 let currentCfg: FeedCfg | null = null;
@@ -170,12 +173,13 @@ export const loadServices = () => load<number[][]>('services');
 export const loadNetwork = () => load<Network[]>('network');
 export const loadRoute = (id: string) => load<Route>(`route/${id}`);
 export const loadStop = (id: string) => load<StopDetail>(`stop/${id}`);
-/** null se il feed non ha notizie/stato */
-export const loadNews = () => load<News>('news').catch(() => null);
-export const loadFares = () => load<Fares>('fares').catch(() => null);
-export const loadParking = () => load<{ updated: string; items: ParkingLot[] }>('parking').catch(() => null);
-export const loadLineTexts = () => load<{ updated: string; items: Record<string, LineText> }>('lines').catch(() => null);
-export const loadStatus = () => load<Status>('status').catch(() => null);
+/** La sorgente news genera anche gli altri dati informativi. */
+const loadInfo = <T>(path: string) => (currentCfg?.news ? load<T>(path).catch(() => null) : Promise.resolve(null));
+export const loadNews = () => loadInfo<News>('news');
+export const loadFares = () => loadInfo<Fares>('fares');
+export const loadParking = () => loadInfo<{ updated: string; items: ParkingLot[] }>('parking');
+export const loadLineTexts = () => loadInfo<{ updated: string; items: Record<string, LineText> }>('lines');
+export const loadStatus = () => loadInfo<Status>('status');
 
 export async function stopMap(): Promise<Map<string, StopIdx>> {
 	return new Map((await loadStops()).map((s) => [s[0], s]));

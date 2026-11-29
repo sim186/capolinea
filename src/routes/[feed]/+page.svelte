@@ -58,7 +58,7 @@
 		<input
 			type="search"
 			bind:value={q}
-			placeholder="Linea o fermata (es. 24, Vergini)"
+			placeholder="Linea o fermata"
 			aria-label="Cerca linea o fermata"
 			autocomplete="off"
 			autocapitalize="off"
@@ -118,7 +118,11 @@
 		<div class="actions">
 			<button class="btn tonal" onclick={locate}><Icon name="locate" /> Fermate vicine</button>
 			<a class="btn tonal" href="{B()}/percorso"><Icon name="route" /> Pianifica</a>
-			<a class="btn tonal" href="{B()}/tariffe"><Icon name="ticket" /> Biglietti e prezzi</a>
+			{#if cfg?.news}
+				<a class="btn tonal" href="{B()}/tariffe"><Icon name="ticket" /> Biglietti e prezzi</a>
+			{:else if cfg?.faresUrl}
+				<a class="btn tonal" href={cfg.faresUrl}><Icon name="ticket" /> Biglietti e prezzi · {cfg.operator}</a>
+			{/if}
 		</div>
 		{#if geoMsg}<p class="muted body" role="status">{geoMsg}</p>{/if}
 		{#if near?.length}
@@ -167,6 +171,9 @@
 					Gli orari sono quelli <strong>programmati</strong> dal feed GTFS pubblico{cfg ? ` di ${cfg.operator}` : ''}. Non
 					includono ritardi, soppressioni o scioperi.
 				</p>
+				{#if cfg && !cfg.news}
+					<p class="body muted">Per avvisi e aggiornamenti, consulta il <a href={cfg.website}>sito di {cfg.operator}</a>.</p>
+				{/if}
 			</section>
 		{/if}
 	{/if}
