@@ -4,6 +4,7 @@
 	import Brand from '$lib/components/Brand.svelte';
 	import Icon from '$lib/components/Icon.svelte';
 	import { loadFeeds, loadNews, romeNow, setFeed, type FeedCfg } from '$lib/data';
+	import SiteFooter from '$lib/components/SiteFooter.svelte';
 	import type { LayoutProps } from './$types';
 
 	let { children }: LayoutProps = $props();
@@ -67,6 +68,7 @@
 			{@render children()}
 		{/key}
 	{/if}
+	<SiteFooter />
 </main>
 
 {#if cfg}

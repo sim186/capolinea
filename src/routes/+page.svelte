@@ -2,6 +2,7 @@
 	import { goto } from '$app/navigation';
 	import { base } from '$lib/paths';
 	import Brand from '$lib/components/Brand.svelte';
+	import SiteFooter from '$lib/components/SiteFooter.svelte';
 	import { loadFeeds, type FeedCfg } from '$lib/data';
 
 	let feeds = $state<FeedCfg[] | null>(null);
@@ -29,6 +30,7 @@
 				</li>
 			{/each}
 		</ul>
+		<SiteFooter />
 	</div>
 {/if}
 
