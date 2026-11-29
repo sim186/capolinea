@@ -1,9 +1,9 @@
 <script lang="ts">
-	let { city }: { city: string } = $props();
+	let { city, compact = false }: { city: string; compact?: boolean } = $props();
 </script>
 
-<span class="mark" data-city={city} aria-hidden="true">
-	<svg width="44" height="34" viewBox="0 0 48 36" fill="none" stroke="currentColor" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round" focusable="false">
+<span class="mark" class:compact data-city={city} aria-hidden="true">
+	<svg width="44" height="34" viewBox="0 0 48 36" fill="none" stroke="currentColor" stroke-width={compact ? 1.8 : 1.45} stroke-linecap="round" stroke-linejoin="round" focusable="false">
 		{#if city === 'napoli'}
 			<!-- Vesuvio e il golfo -->
 			<path d="M4 25c6-.8 9-4.3 12-7.5l5.5-6.5c1.5-1.8 3-1.5 5.1.1l2.9 2.3 3.6-.5c1.4-.2 2.1.3 3 1.8 2.8 4.8 5 7.7 8 10.3H4Z" />
@@ -31,6 +31,15 @@
 		border-radius: 10px;
 		color: var(--primary);
 		background: color-mix(in srgb, currentColor 9%, var(--surface));
+	}
+	.compact {
+		flex-basis: 36px;
+		height: 30px;
+		border-radius: 7px;
+	}
+	.compact svg {
+		width: 30px;
+		height: 23px;
 	}
 	[data-city='napoli'] { color: #256b82; }
 	[data-city='roma'] { color: #8a4936; }

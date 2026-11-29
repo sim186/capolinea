@@ -2,6 +2,7 @@
 	import { page } from '$app/state';
 	import { base } from '$lib/paths';
 	import Brand from '$lib/components/Brand.svelte';
+	import CityMark from '$lib/components/CityMark.svelte';
 	import Icon from '$lib/components/Icon.svelte';
 	import { loadFeeds, loadNews, romeNow, setFeed, type FeedCfg } from '$lib/data';
 	import SiteFooter from '$lib/components/SiteFooter.svelte';
@@ -49,7 +50,11 @@
 
 <header class="bar">
 	<a class="brand" href="{base}/" aria-label="Capolinea, tutte le città">
-		<Brand />
+		{#if cfg}
+			<CityMark city={cfg.id} compact />
+		{:else}
+			<Brand size={36} />
+		{/if}
 		<span>Capolinea</span>
 	</a>
 	{#if cfg}

@@ -38,7 +38,7 @@
 					<li>
 						<a href="{B()}/linea/{r.id}">
 							<LineBadge name={r.name} mode={r.mode} />
-							<span class="grow ellipsis">→ {titleCase(r.to)}</span>
+							<span class="grow ellipsis">{r.to ? `→ ${titleCase(r.to)}` : 'Capolinea non disponibile'}</span>
 							<span class="muted n">{r.stops} ferm.</span>
 						</a>
 					</li>

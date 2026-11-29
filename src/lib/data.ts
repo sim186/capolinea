@@ -7,8 +7,8 @@ export interface RouteIdx {
 	name: string;
 	mode: Mode;
 	agency: string;
-	from: string;
-	to: string;
+	from?: string;
+	to?: string;
 	stops: number;
 }
 /** [id, nome, lat, lon, linee] */
