@@ -34,8 +34,14 @@ npm run data && npm run news
 npm run dev
 npm test                               # test dell'importatore GTFS
 npm run build                          # output in build/
-BASE_PATH=/capolinea npm run build     # hosting in sottocartella
+BASE_PATH=/capolinea SITE_URL=https://sim186.github.io/capolinea npm run build # hosting in sottocartella
 ```
+
+## SEO e indicizzazione
+
+La build genera pagine HTML indicizzabili per la home, le città, gli elenchi delle linee e le singole linee disponibili nei dati. Genera anche `sitemap.xml`, `robots.txt` e i metadati Open Graph con un'immagine di anteprima. Le altre pagine rimangono nella SPA e non sono incluse nella sitemap. I dati GTFS devono essere presenti prima della build.
+
+`SITE_URL` deve essere l'URL pubblico completo, senza slash finale, e il suo percorso deve coincidere con `BASE_PATH`. Il workflow usa `https://capolinea.sim1.org`; GitHub Pages deve essere configurato con questo dominio personalizzato e senza percorso base. Dopo il deploy, verifica il dominio in Google Search Console e invia `sitemap.xml`; controlla anche che DNS e HTTPS funzionino. La scansione e l'indicizzazione restano a discrezione dei motori di ricerca.
 
 ## Statistiche facoltative
 
